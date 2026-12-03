@@ -8,10 +8,13 @@ Pizza's published API. It acquires a validated GLB and returns a portable
 
 Runtime execution requires `dcc-mcp-core` 0.19.90 or newer and a free Poly
 Pizza API key from <https://poly.pizza/settings/api>.
+The examples use `dccmcp` from a current [DCC MCP CLI release](https://github.com/dcc-mcp/dcc-mcp-cli).
+Older CLI installations may provide only the `dcc-mcp-cli` compatibility
+command; the Core runtime version does not determine the installed CLI version.
 
 ```bash
-dcc-mcp-cli marketplace add dcc-mcp/dcc-asset-poly-pizza
-dcc-mcp-cli marketplace install dcc-asset-poly-pizza
+dccmcp marketplace add dcc-mcp/dcc-asset-poly-pizza
+dccmcp marketplace install dcc-asset-poly-pizza
 ```
 
 Set the credential in the process that runs the DCC-MCP gateway. The token is
@@ -29,9 +32,9 @@ export POLY_PIZZA_API_KEY="your-api-key"
 ## Agent workflow
 
 ```bash
-dcc-mcp-cli search --query "Poly Pizza low-poly model" --dcc-type blender
-dcc-mcp-cli describe <tool-slug>
-dcc-mcp-cli call <tool-slug> --json '{"query":"wooden crate","limit":5}'
+dccmcp search --query "Poly Pizza low-poly model" --dcc-type blender
+dccmcp describe <tool-slug>
+dccmcp call <tool-slug> --json '{"query":"wooden crate","limit":5}'
 ```
 
 1. Call `search_poly_pizza_models` and choose an asset by ID and license.
@@ -43,9 +46,12 @@ dcc-mcp-cli call <tool-slug> --json '{"query":"wooden crate","limit":5}'
 ## License and provenance
 
 The repository code is MIT licensed. Downloaded models keep their individual
-Poly Pizza license. This skill accepts only recognized CC0 or CC-BY records,
-and fails closed when license provenance is missing or ambiguous. CC-BY assets
-must include a creator. Every successful download returns and writes:
+Poly Pizza license. The current parser rejects missing or unrecognized license
+metadata and requires a creator for CC-BY results, but it matches the CC-BY
+prefix and labels accepted variants as CC-BY-4.0. This can mislabel restricted
+variants such as CC-BY-NC or CC-BY-SA. The returned SPDX value and attribution
+are not a license verification: check the original model's license and terms
+before use. Every successful download returns and writes:
 
 - source model URL, creator, title, SPDX license, and attribution text;
 - final HTTPS download URL, byte size, and SHA-256 digest;
@@ -57,9 +63,12 @@ See [Poly Pizza's terms](https://poly.pizza/docs/tos).
 ## Safety boundaries
 
 - Uses only the published API; no HTML scraping or browser fallback.
-- Sends the API key only to `api.poly.pizza`, never to the asset CDN.
+- The initial API request sends the API key to `api.poly.pizza`; the asset
+  download request does not include it. Redirect destinations are checked only
+  after the HTTP client follows them, so redirects are not a credential or
+  network boundary.
 - Allows only HTTPS Poly Pizza download hosts and bounded GLB payloads.
-- Rejects HTML challenges, missing glTF magic bytes, unsafe IDs, redirects to
+- Rejects HTML challenges, missing glTF magic bytes, unsafe IDs, final URLs on
   unrelated hosts, and existing files unless `overwrite=true`.
 
 ## Tools
