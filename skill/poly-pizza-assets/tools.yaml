@@ -44,7 +44,7 @@ tools:
       type: object
 
   - name: download_poly_pizza_model
-    description: Download one validated GLB atomically and return its receipt and portable AssetDescriptor.
+    description: Download a GLB with magic and size checks and return its receipt and AssetDescriptor.
     source_file: scripts/download_poly_pizza_model.py
     execution: sync
     affinity: any
