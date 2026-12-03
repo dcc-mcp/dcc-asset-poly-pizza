@@ -1,8 +1,8 @@
 # DCC-MCP Poly Pizza Assets
 
 Cross-DCC skill for searching and downloading low-poly models through Poly
-Pizza's published API. It acquires a validated GLB and returns a portable
-`AssetDescriptor`; it never modifies a DCC scene.
+Pizza's published API. It downloads a GLB payload and returns a validated,
+portable `AssetDescriptor`; it never modifies a DCC scene.
 
 ## Install
 
@@ -55,7 +55,7 @@ before use. Every successful download returns and writes:
 
 - source model URL, creator, title, SPDX license, and attribution text;
 - final HTTPS download URL, byte size, and SHA-256 digest;
-- an atomic `.receipt.json` sidecar and a validated `AssetDescriptor`.
+- a `.receipt.json` sidecar and a validated `AssetDescriptor`.
 
 Users remain responsible for following the license attached to each model.
 See [Poly Pizza's terms](https://poly.pizza/docs/tos).
@@ -70,6 +70,13 @@ See [Poly Pizza's terms](https://poly.pizza/docs/tos).
 - Allows only HTTPS Poly Pizza download hosts and bounded GLB payloads.
 - Rejects HTML challenges, missing glTF magic bytes, unsafe IDs, final URLs on
   unrelated hosts, and existing files unless `overwrite=true`.
+
+The download checks the glTF magic bytes and enforces `max_bytes`; it does not
+fully validate GLB structure or compare the downloaded size with Content-Length.
+The recorded SHA-256 is computed locally, not checked against an independent
+expected digest. The asset and receipt are replaced individually with
+`os.replace`, not as an atomic pair: if receipt replacement fails, the asset
+may already have been replaced.
 
 ## Tools
 
