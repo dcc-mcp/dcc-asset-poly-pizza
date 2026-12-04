@@ -2,7 +2,7 @@
 name: poly-pizza-assets
 description: Search and download Poly Pizza low-poly GLB models as AssetDescriptors for any DCC adapter.
 license: MIT
-compatibility: "dcc-mcp-core 0.19.90+, Python 3.7+"
+compatibility: "dcc-mcp-core 0.22.2+, Python 3.7+"
 metadata:
   dcc-mcp:
     version: v0.1.0

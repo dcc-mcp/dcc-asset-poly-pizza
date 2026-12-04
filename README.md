@@ -6,11 +6,13 @@ portable `AssetDescriptor`; it never modifies a DCC scene.
 
 ## Install
 
-Runtime execution requires `dcc-mcp-core` 0.19.90 or newer and a free Poly
+Runtime execution requires `dcc-mcp-core` 0.22.2 or newer and a free Poly
 Pizza API key from <https://poly.pizza/settings/api>.
 The examples use `dccmcp` from a current [DCC MCP CLI release](https://github.com/dcc-mcp/dcc-mcp-cli).
 Older CLI installations may provide only the `dcc-mcp-cli` compatibility
 command; the Core runtime version does not determine the installed CLI version.
+Python 3.7 compatibility is retained in the organization's Core line through
+2026-12-31; this skill keeps syntax compatible with Python 3.7.
 
 ```bash
 dccmcp marketplace add dcc-mcp/dcc-asset-poly-pizza
