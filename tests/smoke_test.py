@@ -76,13 +76,13 @@ def validate_skill() -> None:
 def metadata_smoke() -> None:
     skill_text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
     frontmatter = yaml.safe_load(skill_text.split("---", 2)[1])
-    assert frontmatter["compatibility"] == "dcc-mcp-core 0.19.90+, Python 3.7+"
+    assert frontmatter["compatibility"] == "dcc-mcp-core 0.22.2+, Python 3.7+"
     tools = yaml.safe_load((SKILL / "tools.yaml").read_text(encoding="utf-8"))["tools"]
     assert {tool["name"] for tool in tools} == {
         "search_poly_pizza_models", "get_poly_pizza_model", "download_poly_pizza_model"
     }
     marketplace = json.loads((ROOT / "marketplace.json").read_text(encoding="utf-8"))
-    assert marketplace["entries"][0]["min_core_version"] == "0.19.90"
+    assert marketplace["entries"][0]["min_core_version"] == "0.22.2"
     for script in SCRIPTS.glob("*.py"):
         ast.parse(script.read_text(encoding="utf-8"), filename=str(script), feature_version=(3, 7))
 
